@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martisport | Tienda Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .zoom-container { overflow: hidden; }
+        .zoom-container img { transition: transform .3s ease; }
+        .zoom-container img:hover { transform: scale(1.5); cursor: zoom-in; }
+        body { background-color: #0f172a; color: white; }
+    </style>
+</head>
+<body>
+    <header class="p-6 border-b border-slate-700 flex justify-between items-center">
+        <h1 class="text-2xl font-bold tracking-tighter">MARTISPORT</h1>
+        <span class="text-blue-400 text-sm">Online</span>
+    </header>
+
+    <main class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="contenedor-productos">
+        </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // CONFIGURACIÓN DE MARTISPORT (Pega tus datos aquí)
+        const firebaseConfig = {
+            apiKey: "AIzaSy...", 
+            authDomain: "martisport-44fc4.firebaseapp.com",
+            projectId: "martisport-44fc4",
+            storageBucket: "martisport-44fc4.appspot.com",
+            messagingSenderId: "TU_ID",
+            appId: "TU_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        onSnapshot(collection(db, "productos"), (snapshot) => {
+            const contenedor = document.getElementById("contenedor-productos");
+            contenedor.innerHTML = "";
+            snapshot.forEach((doc) => {
+                const p = doc.data();
+                contenedor.innerHTML += `
+                    <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
+                        <div class="zoom-container rounded-lg mb-4">
+                            <img src="${p.imagen}" class="w-full h-64 object-cover">
+                        </div>
+                        <h2 class="text-xl font-bold">${p.nombre}</h2>
+                        <p class="text-blue-400 text-2xl font-black my-2">$${p.precio}</p>
+                        <button class="w-full bg-blue-600 py-3 rounded-lg font-bold hover:bg-blue-500">
+                            Comprar por WhatsApp
+                        </button>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

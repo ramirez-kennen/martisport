@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Martisport</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white p-8">
+    <h1 class="text-3xl font-bold mb-8">Panel de Control - Martisport</h1>
+    
+    <div class="max-w-md bg-slate-800 p-6 rounded-xl border border-slate-700">
+        <h2 class="mb-4 text-slate-400">Subir Nuevo Producto</h2>
+        <input type="text" id="nombre" placeholder="Nombre (Ej: Jersey Real Madrid)" class="w-full p-3 mb-4 bg-slate-700 rounded">
+        <input type="number" id="precio" placeholder="Precio" class="w-full p-3 mb-4 bg-slate-700 rounded">
+        <input type="text" id="imagen" placeholder="Link de la foto (URL)" class="w-full p-3 mb-4 bg-slate-700 rounded">
+        <button id="btn-subir" class="w-full bg-green-600 py-3 rounded font-bold">Publicar en Tienda</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // PEGA AQUÍ EL MISMO firebaseConfig QUE EN EL INDEX
+        const firebaseConfig = {
+            apiKey: "AIzaSy...", 
+            authDomain: "martisport-44fc4.firebaseapp.com",
+            projectId: "martisport-44fc4",
+            storageBucket: "martisport-44fc4.appspot.com",
+            messagingSenderId: "TU_ID",
+            appId: "TU_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.getElementById("btn-subir").addEventListener("click", async () => {
+            const nombre = document.getElementById("nombre").value;
+            const precio = document.getElementById("precio").value;
+            const imagen = document.getElementById("imagen").value;
+
+            if(nombre && precio && imagen) {
+                await addDoc(collection(db, "productos"), { nombre, precio, imagen });
+                alert("¡Producto subido a Martisport!");
+                location.reload();
+            } else {
+                alert("Llena todos los campos");
+            }
+        });
+    </script>
+</body>
+</html>
